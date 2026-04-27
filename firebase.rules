@@ -1,0 +1,54 @@
+// firebase.rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Auth check
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Role check
+    function isSupervisor() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'supervisor';
+    }
+
+    match /users/{userId} {
+      // Workers can read their own profile, Supervisors can read/write all
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isSupervisor());
+      allow write: if isSupervisor();
+    }
+
+    match /machines/{machineId} {
+      allow read: if isAuthenticated();
+      allow write: if isSupervisor(); // App actions to lock/unlock should go through backend API, but if direct, need rules.
+    }
+
+    match /active_locks/{lockId} {
+      allow read: if isAuthenticated();
+      // Should generally be manipulated via backend
+      allow write: if isSupervisor();
+    }
+
+    match /sensor_readings/{readingId} {
+      allow read: if isAuthenticated();
+      // Written by backend MQTT handler
+      allow write: if false; 
+    }
+
+    match /alerts/{alertId} {
+      allow read: if isAuthenticated();
+      allow write: if isSupervisor();
+    }
+
+    match /activity_logs/{logId} {
+      allow read: if isAuthenticated() && (resource.data.workerId == request.auth.uid || isSupervisor());
+      allow write: if false; // Written by backend
+    }
+
+    match /emergencies/{emergencyId} {
+      allow read: if isSupervisor();
+      allow write: if false;
+    }
+  }
+}
