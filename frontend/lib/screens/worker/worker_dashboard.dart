@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../widgets/status_indicator.dart';
-import '../../widgets/sensor_card.dart';
 
 class WorkerDashboard extends StatefulWidget {
   const WorkerDashboard({Key? key}) : super(key: key);
@@ -100,23 +99,7 @@ class _WorkerDashboardState extends State<WorkerDashboard> {
               ),
               const SizedBox(height: 24),
 
-              // Sensors Grid
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 1.5,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-                children: const [
-                  SensorCard(title: 'Temperature', value: '38°C', type: 'temp', isAlert: false),
-                  SensorCard(title: 'Humidity', value: '45%', type: 'humidity', isAlert: false),
-                  SensorCard(title: 'Gas Level', value: '150 ppm', type: 'gas', isAlert: false),
-                  SensorCard(title: 'Flame', value: 'None', type: 'flame', isAlert: false),
-                ],
-              ),
-              const SizedBox(height: 24),
-
+              
               // Activity Log
               const Align(
                 alignment: Alignment.centerLeft,

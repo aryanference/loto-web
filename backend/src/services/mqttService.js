@@ -48,7 +48,7 @@ class MqttService {
     });
 
     // Start local sensor simulator for demo purposes
-    this._startSensorSimulator();
+    // this._startSensorSimulator();
   }
 
   handleSensorData(machineId, data) {

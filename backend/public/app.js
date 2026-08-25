@@ -125,7 +125,6 @@ function buildNav() {
     { id: 'logs', icon: 'history', label: 'Activity Logs' }
   ] : [
     { id: 'dashboard', icon: 'dashboard', label: 'Dashboard' },
-    { id: 'sensors', icon: 'sensors', label: 'Sensors' },
     { id: 'logs', icon: 'history', label: 'My Logs' }
   ];
 
@@ -293,9 +292,6 @@ function renderWorkerDashboard() {
             <span class="material-icons-round">${myLock ? 'lock_open' : 'lock'}</span>
             ${myLock ? 'UNLOCK MACHINE' : 'APPLY LOCK'}
           </button>
-        </div>
-        <div class="sensors-grid" id="sensorGrid">
-          ${renderSensorCards(machine.id, sensors)}
         </div>
       </div>
       <div class="timeline-panel">
@@ -500,22 +496,6 @@ function renderSupervisorDashboard() {
             </tbody>
           </table>
         ` : '<p style="color:var(--text-3);font-size:13px;text-align:center;padding:20px">No active locks</p>'}
-      </div>
-
-      <!-- Live Sensors -->
-      <div class="card">
-        <div class="card-header">
-          <h3><span class="material-icons-round">sensors</span> Live Sensors</h3>
-        </div>
-        ${machines.map(m => {
-          const s = sensorData[m.id] || {};
-          return `
-            <p style="font-size:12px;color:var(--text-3);margin-bottom:6px;margin-top:10px">${m.name}</p>
-            <div class="sensors-grid" style="margin-top:0">
-              ${renderSensorCards(m.id, s)}
-            </div>
-          `;
-        }).join('')}
       </div>
 
       <!-- Emergency Override -->
